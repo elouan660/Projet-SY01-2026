@@ -1,4 +1,22 @@
 # Projet SY01
+Projet de SY01 A26 de Elouan Deschamps et Pablo Oyarbide Sanguino
+## Exercice 1
+### Partie A
+On pose la variable aléatoire 
+$$
+X_i= \begin{cases}
+1 \text{ Si } C_i \text{ Fonctionne} \\
+0 \text{ Sinon}
+\end{cases}
+$$ On pose $P(S_x)$ la probabilité que le système $x$ fonctionne
+1. Pour le système en série, il faut que tous les composants fonctionnent 
+$$
+P(S_\text{serie})=X_1 X_2 X_3
+$$ 
+Pour le système en parallèle
+$$
+P(S_\text{parallèle})=1-(1-X_1)(1-X_2)(1-X_3)
+$$
+
 ```{r}
-print("Hello World")
 ```
