@@ -11,12 +11,31 @@ X_i= \begin{cases}
 $$ On pose $P(S_x)$ la probabilité que le système $x$ fonctionne
 1. Pour le système en série, il faut que tous les composants fonctionnent 
 $$
-P(S_\text{serie})=X_1 X_2 X_3
+P(S_\text{1})=X_1 X_2 X_3
 $$ 
 Pour le système en parallèle
 $$
-P(S_\text{parallèle})=1-(1-X_1)(1-X_2)(1-X_3)
+P(S_\text{2})=1-(1-X_1)(1-X_2)(1-X_3)
 $$
+Pour le système mixte
+$$P(S_3)=X_1-(1-X_2)(1-X_3)$$
+2. 
+$$
+P(S_1)=r_1 r_2 r_3= 0.95 * 0.90 * 0.98=0.8379 \\
+P(S_2)=1-(1-r_1)(1-r_2)(1-r_3)=0.9999 \\
+P(S_3)=r_1-(1-r_2)(1-r_3)=0.948
+$$
+3.
+$$
+\frac{\partial S_1}{r_1}= r_2 r_3 \\
+\frac{\partial S_1}{r_2}= r_1 r_3 \\
+\frac{\partial S_1}{r_3}= r_1 r_2\\
 
-```{r}
-```
+\frac{\partial S_2}{r_1}= \\
+\frac{\partial S_2}{r_2}= \\
+\frac{\partial S_2}{r_3}= \\
+
+\frac{\partial S_3}{r_1}= \\
+\frac{\partial S_3}{r_2}= \\
+\frac{\partial S_3}{r_3}= \\
+$$
