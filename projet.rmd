@@ -267,3 +267,36 @@ res_ext
 ```
 
 5. 200 trajectoires :
+
+```{r}
+matI <- replicate(200, epidemie(N, I0, p, q, 100)$I)   # 101 lignes, 200 colonnes
+moy <- rowMeans(matI)
+q10 <- apply(matI, 1, quantile, probs=0.10)
+q90 <- apply(matI, 1, quantile, probs=0.90)
+
+matplot(0:100, matI, type="l", lty=1, col=rgb(0.5,0.5,0.5,0.15),
+        xlab="t", ylab="I_t", main="200 trajectoires de I_t")
+lines(0:100, moy, col="red", lwd=3)
+lines(0:100, q10, col="blue", lty=2, lwd=2)
+lines(0:100, q90, col="blue", lty=2, lwd=2)
+legend("topright", legend=c("moyenne","quantiles 10% et 90%"), col=c("red","blue"), lty=c(1,2))
+```
+
+Les trajectoires sont très différentes : certaines épidémies avortent tout de suite, les autres décollent à des moments différents. La moyenne mélange les deux cas, donc elle ne ressemble à aucune trajectoire réelle. Les quantiles donnent une meilleure idée de la fourchette possible.
+
+6. Seuil épidémique. $\mathcal R_0=1$ correspond à $p^*=\frac{q}{N-1}=\frac{0{,}2}{499}\approx4\times10^{-4}$.
+
+```{r}
+p_vals <- seq(0.0001, 0.003, length.out=30)
+final_prop <- c()
+for (i in 1:30) {
+  finals <- replicate(100, epidemie(N, I0, p_vals[i], q, 300)$R[301])
+  final_prop[i] <- mean(finals)/N
+}
+
+plot(p_vals, final_prop, type="b", col="red",
+     xlab="p", ylab="Proportion finale de guéris", main="Seuil épidémique (q = 0,2)")
+abline(v=q/(N-1), lty=2, col="blue")
+```
+
+Pour $p$ petit, la proportion reste proche de $I_0/N=1\,\%$. Elle monte brusquement autour de $p^*\approx4\times10^{-4}$, ce qui correspond à $\mathcal R_0=1$. La montée est un peu adoucie, car $N=500$ est petit et $I_0=5$ laisse une chance d'avortement.
